@@ -1,8 +1,8 @@
 // lib/screens/home_screen.dart
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../providers/feed_provider.dart';
 import '../widgets/post/post_card.dart';
@@ -105,39 +105,39 @@ class _TopBar extends StatelessWidget {
       height: 52,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Instagram wordmark (gradient version)
-          ShaderMask(
-            shaderCallback: (bounds) => const LinearGradient(
-              colors: [
-                Color(0xFFF9CE34),
-                Color(0xFFEE2A7B),
-                Color(0xFF6228D7),
-              ],
-            ).createShader(bounds),
-            child: const Text(
-              'Instagram',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Billabong',
-                letterSpacing: -0.5,
+          // Create / Add icon (left)
+          _TopBarIcon(
+            icon: Icons.add_box_outlined,
+            onTap: () {},
+          ),
+
+          // Instagram wordmark (center)
+          Expanded(
+            child: Center(
+              child: Text(
+                'Instagram',
+                style: GoogleFonts.pacifico(
+                  color: Colors.white,
+                  fontSize: 28,
+                  letterSpacing: -1.2,
+                  shadows: const [
+                    Shadow(
+                      color: Colors.black26,
+                      blurRadius: 8,
+                      offset: Offset(0, 1),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-          const Spacer(),
-          // Notifications
+
+          // Right-side icon (likes only)
           _TopBarIcon(
             icon: Icons.favorite_border,
             onTap: () {},
-          ),
-          const SizedBox(width: 4),
-          // Direct Messages
-          _TopBarIcon(
-            icon: Icons.send_outlined,
-            onTap: () {},
-            badgeCount: 3,
           ),
         ],
       ),
@@ -373,6 +373,9 @@ class _BottomNavState extends State<_BottomNav> {
 
   @override
   Widget build(BuildContext context) {
+    const profileDp =
+        'https://media.licdn.com/dms/image/v2/D5603AQFUhmsyv_tdVw/profile-displayphoto-crop_800_800/B56ZreZz32K4AI-/0/1764667909347?e=1775088000&v=beta&t=9JG81AEiXq89_3G1zFpdwhABTtPM5MEKPBoxv7Swwxs';
+
     return Container(
       height: 50 + MediaQuery.of(context).padding.bottom,
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
@@ -389,17 +392,17 @@ class _BottomNavState extends State<_BottomNav> {
             onTap: () => setState(() => _selectedIndex = 0),
           ),
           _NavIcon(
-            icon: Icons.search,
+            icon: _selectedIndex == 1 ? Icons.movie : Icons.movie_outlined,
             isSelected: _selectedIndex == 1,
             onTap: () => setState(() => _selectedIndex = 1),
           ),
           _NavIcon(
-            icon: Icons.add_box_outlined,
+            icon: _selectedIndex == 2 ? Icons.send : Icons.send_outlined,
             isSelected: _selectedIndex == 2,
             onTap: () => setState(() => _selectedIndex = 2),
           ),
           _NavIcon(
-            icon: _selectedIndex == 3 ? Icons.movie : Icons.movie_outlined,
+            icon: Icons.search,
             isSelected: _selectedIndex == 3,
             onTap: () => setState(() => _selectedIndex = 3),
           ),
@@ -417,7 +420,7 @@ class _BottomNavState extends State<_BottomNav> {
               ),
               child: ClipOval(
                 child: Image.network(
-                  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80',
+                  profileDp,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => const CircleAvatar(
                     backgroundColor: Color(0xFF2A2A2A),

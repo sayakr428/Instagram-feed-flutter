@@ -532,16 +532,10 @@ class _PostActions extends StatelessWidget {
           // Comment
           _ActionButton(
             onTap: onComment,
-            child: Image.asset(
-              'assets/icons/comment.png',
-              width: 24,
-              height: 24,
+            child: const Icon(
+              Icons.chat_bubble_outline,
               color: Colors.white,
-              errorBuilder: (_, __, ___) => const Icon(
-                Icons.chat_bubble_outline,
-                color: Colors.white,
-                size: 26,
-              ),
+              size: 26,
             ),
           ),
           // Share / DM

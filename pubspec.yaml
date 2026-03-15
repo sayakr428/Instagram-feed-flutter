@@ -26,6 +26,7 @@ dependencies:
   uuid: ^4.4.0
   timeago: ^3.7.0
   collection: ^1.18.0
+  google_fonts: ^8.0.2
 
 dev_dependencies:
   flutter_test:
@@ -36,5 +37,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  
   

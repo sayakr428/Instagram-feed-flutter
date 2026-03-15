@@ -38,7 +38,7 @@ const _imagePool = [
 ];
 
 const _avatarPool = [
-  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80',
+  'https://media.licdn.com/dms/image/v2/D5603AQFUhmsyv_tdVw/profile-displayphoto-crop_800_800/B56ZreZz32K4AI-/0/1764667909347?e=1775088000&v=beta&t=9JG81AEiXq89_3G1zFpdwhABTtPM5MEKPBoxv7Swwxs',
   'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80',
   'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&q=80',
   'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80',
@@ -51,10 +51,10 @@ const _avatarPool = [
 ];
 
 const _usernames = [
-  'alex.wanderlust', 'sofia.creates', 'the.urban.lens', 'nomad.frames',
-  'lily.aesthetics', 'marco.visuals', 'golden.hour.co', 'priya.captures',
-  'street.stories', 'nature.by.leo', 'min.studio', 'adventure.awaits',
-  'daily.dose.art', 'coastal.vibes', 'highland.tales',
+  'sayak.roy', 'rahul.sharma', 'priya.kapoor', 'arjun.verma',
+  'ananya.singh', 'vikas.patel', 'kavita.jain', 'rohit.mehra',
+  'isha.gupta', 'aman.kumar', 'neha.bansal', 'siddharth.das',
+  'meera.chopra', 'karan.malhotra', 'divya.agarwal',
 ];
 
 const _captions = [
@@ -151,19 +151,21 @@ class PostRepository {
     final stories = <StoryModel>[];
 
     // "Your story" first
-    stories.add(StoryModel(
+    stories.add(const StoryModel(
       id: 'your_story',
-      user: const UserModel(
+      user: UserModel(
         id: 'current_user',
         username: 'your_story',
-        avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80',
+        avatarUrl: 'https://media.licdn.com/dms/image/v2/D5603AQFUhmsyv_tdVw/profile-displayphoto-crop_800_800/B56ZreZz32K4AI-/0/1764667909347?e=1775088000&v=beta&t=9JG81AEiXq89_3G1zFpdwhABTtPM5MEKPBoxv7Swwxs',
         hasActiveStory: false,
       ),
       isYourStory: true,
     ));
 
     for (int i = 0; i < 14; i++) {
-      final userIdx = i % _usernames.length;
+      // Start stories from the second username so the first username remains your own
+      // (used in the feed's first post) and doesn't appear as a different user.
+      final userIdx = (i + 1) % _usernames.length;
       final avatarIdx = (i + 1) % _avatarPool.length;
       stories.add(StoryModel(
         id: _uuid.v4(),
